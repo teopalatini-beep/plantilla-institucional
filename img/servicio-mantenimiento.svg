@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#161a26"/>
+  <path d="M80 300 H560 M160 300 V140 H280 V300 M360 300 V180 H520 V300" fill="none" stroke="#8eb8de" stroke-width="10"/>
+  <text x="80" y="360" fill="#dbe3f3" font-family="system-ui,sans-serif" font-size="20">Placeholder servicio</text>
+</svg>

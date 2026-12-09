@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+  <rect width="960" height="720" fill="#1a2142"/>
+  <rect x="80" y="120" width="360" height="480" fill="#2a335f"/>
+  <rect x="480" y="200" width="400" height="400" fill="#2f3a6a"/>
+  <path d="M80 500 H880" stroke="#5b9bd5" stroke-width="8"/>
+  <circle cx="200" cy="360" r="40" fill="none" stroke="#5b9bd5" stroke-width="6"/>
+  <circle cx="640" cy="360" r="40" fill="none" stroke="#5b9bd5" stroke-width="6"/>
+  <rect x="300" y="280" width="120" height="220" fill="#3a4578"/>
+  <text x="80" y="680" fill="#8a93b0" font-family="system-ui,sans-serif" font-size="28">Placeholder · planta industrial</text>
+</svg>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-AR" class="js-off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosotros | Industrias Ejemplo</title>
+  <meta name="description" content="Plantilla institucional. El contenido se completa desde datos.js.">
+  <link rel="preload" href="fonts/jost-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script src="datos.js"></script>
+  <script>
+    (function () {
+      if (typeof SITE !== 'undefined' && SITE.modoMuestra) {
+        document.documentElement.classList.add('modo-muestra');
+        document.documentElement.style.setProperty('--banner-h', '36px');
+        document.addEventListener('DOMContentLoaded', function () {
+          document.body.classList.add('con-banner');
+        });
+      } else {
+        document.documentElement.style.setProperty('--banner-h', '0px');
+      }
+    })();
+  </script>
+</head>
+<body data-page="nosotros">
+  <p class="aviso-muestra" id="aviso-muestra">Muestra de diseño. No es el sitio oficial y las consultas no le llegan a la empresa.</p>
+  <div id="site-header">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" aria-hidden="true">
+      <div class="ancho">
+        <span class="marca"><img src="img/logo.svg" width="140" height="40" alt=""></span>
+      </div>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="ancho intro-pagina">
+      <p class="kicker">Empresa</p>
+      <h1 id="page-h1">Nosotros</h1>
+      <p class="lede" id="page-intro"></p>
+    </section>
+
+    <section class="ancho bloque" style="padding-top:24px">
+      <div class="nosotros-grid">
+        <img id="nosotros-img" src="img/nosotros.svg" width="800" height="560" alt="" loading="lazy">
+        <div class="nosotros-copy" id="nosotros-cuerpo"></div>
+      </div>
+      <dl class="sectores" id="lista-sectores"></dl>
+    </section>
+
+    <section class="cta-banda bloque">
+      <div class="ancho">
+        <h2>¿Trabajamos juntos?</h2>
+        <p>Contanos tu proyecto y armamos una cotización con alcance cerrado.</p>
+        <div class="acciones">
+          <a class="boton claro" href="contacto.html">Ir a contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  
+  <script src="js/comun.js"></script>
+  <script src="js/animaciones.js" defer></script>
+</body>
+</html>
