@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+  <rect width="800" height="560" fill="#eef1f6"/>
+  <rect x="60" y="80" width="320" height="400" fill="#d8dce5"/>
+  <rect x="420" y="140" width="280" height="280" fill="#c5cad6"/>
+  <circle cx="220" cy="220" r="48" fill="#232b53"/>
+  <circle cx="560" cy="260" r="48" fill="#5b9bd5"/>
+  <text x="60" y="520" fill="#4c5366" font-family="system-ui,sans-serif" font-size="22">Placeholder · equipo / taller</text>
+</svg>

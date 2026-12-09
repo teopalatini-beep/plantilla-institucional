@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-AR" class="js-off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingeniería y montaje industrial | Industrias Ejemplo</title>
+  <meta name="description" content="Plantilla institucional. El contenido se completa desde datos.js.">
+  <link rel="preload" href="fonts/jost-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script src="datos.js"></script>
+  <script>
+    (function () {
+      if (typeof SITE !== 'undefined' && SITE.modoMuestra) {
+        document.documentElement.classList.add('modo-muestra');
+        document.documentElement.style.setProperty('--banner-h', '36px');
+        document.addEventListener('DOMContentLoaded', function () {
+          document.body.classList.add('con-banner');
+        });
+      } else {
+        document.documentElement.style.setProperty('--banner-h', '0px');
+      }
+    })();
+  </script>
+</head>
+<body data-page="index">
+  <p class="aviso-muestra" id="aviso-muestra">Muestra de diseño. No es el sitio oficial y las consultas no le llegan a la empresa.</p>
+  <div id="site-header">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" aria-hidden="true">
+      <div class="ancho">
+        <span class="marca"><img src="img/logo.svg" width="140" height="40" alt=""></span>
+      </div>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="portada" aria-label="Portada">
+      <div class="portada-texto">
+        <h1 id="hero-h1">&nbsp;</h1>
+        <p class="lede" id="hero-texto"></p>
+        <p class="respaldo" id="hero-prueba"></p>
+        <div class="acciones" id="hero-ctas"></div>
+      </div>
+      <img class="portada-foto" id="hero-img" src="img/hero.svg" width="960" height="720" alt="">
+    </section>
+
+    <section class="ancho bloque" id="servicios" aria-labelledby="t-servicios">
+      <p class="kicker">Qué hacemos</p>
+      <h2 id="t-servicios">Servicios</h2>
+      <div class="rejilla-servicios" id="lista-servicios"></div>
+    </section>
+
+    <section class="diferenciales bloque" id="diferenciales" aria-labelledby="t-dif">
+      <div class="ancho">
+        <p class="kicker">Por qué elegirnos</p>
+        <h2 id="t-dif">Diferenciales</h2>
+        <ul class="dif-lista" id="lista-diferenciales"></ul>
+      </div>
+    </section>
+
+    <section class="ancho bloque" id="proceso" aria-labelledby="t-proceso">
+      <p class="kicker">Cómo trabajamos</p>
+      <h2 id="t-proceso">Proceso</h2>
+      <ol class="proceso-lista" id="lista-proceso"></ol>
+    </section>
+
+    <section class="ancho bloque" id="obras" aria-labelledby="t-obras">
+      <p class="kicker">Trabajos</p>
+      <h2 id="t-obras">Obras</h2>
+      <div class="obras-lista" id="lista-obras"></div>
+    </section>
+
+    <section class="ancho clientes bloque" id="clientes" aria-labelledby="t-clientes" style="padding-top:0">
+      <h2 id="t-clientes">Clientes</h2>
+      <ul id="lista-clientes"></ul>
+    </section>
+
+    <section class="ancho bloque" id="testimonios" aria-labelledby="t-testimonios">
+      <p class="kicker">Voces</p>
+      <h2 id="t-testimonios">Testimonios</h2>
+      <div class="testimonios-lista" id="lista-testimonios"></div>
+    </section>
+
+    <section class="cta-banda bloque" id="cta" aria-labelledby="t-cta">
+      <div class="ancho" id="cta-final"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  
+  <script src="js/comun.js"></script>
+  <script src="js/animaciones.js" defer></script>
+</body>
+</html>

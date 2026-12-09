@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#eef1f6"/>
+  <rect x="40" y="60" width="560" height="260" fill="#232b53" opacity=".12"/>
+  <path d="M80 280 H560 M120 280 V120 H240 V280 M300 280 V160 H420 V280 M460 280 V200 H540 V280" fill="none" stroke="#232b53" stroke-width="8"/>
+  <text x="40" y="370" fill="#4c5366" font-family="system-ui,sans-serif" font-size="20">Placeholder obra 1</text>
+</svg>
