@@ -37,14 +37,24 @@
   </div>
 
   <main id="contenido">
-    <section class="portada" aria-label="Portada">
+    <section class="portada portada-impacto" aria-label="Portada">
+      <div class="portada-fondo" aria-hidden="true">
+        <img class="portada-foto" id="hero-img" src="img/hero.svg" width="1600" height="900" alt="">
+        <div class="portada-velo"></div>
+      </div>
       <div class="portada-texto">
+        <p class="kicker claro" id="hero-kicker"></p>
         <h1 id="hero-h1">&nbsp;</h1>
         <p class="lede" id="hero-texto"></p>
         <p class="respaldo" id="hero-prueba"></p>
         <div class="acciones" id="hero-ctas"></div>
       </div>
-      <img class="portada-foto" id="hero-img" src="img/hero.svg" width="960" height="720" alt="">
+    </section>
+
+    <section class="cifras" id="cifras" aria-label="Cifras">
+      <div class="ancho">
+        <ul class="cifras-lista" id="lista-cifras"></ul>
+      </div>
     </section>
 
     <section class="ancho bloque" id="servicios" aria-labelledby="t-servicios">
@@ -67,13 +77,15 @@
       <ol class="proceso-lista" id="lista-proceso"></ol>
     </section>
 
-    <section class="ancho bloque" id="obras" aria-labelledby="t-obras">
-      <p class="kicker">Trabajos</p>
-      <h2 id="t-obras">Obras</h2>
-      <div class="obras-lista" id="lista-obras"></div>
+    <section class="obras-bloque bloque" id="obras" aria-labelledby="t-obras">
+      <div class="ancho">
+        <p class="kicker">Trabajos</p>
+        <h2 id="t-obras">Obras</h2>
+        <div class="obras-galeria" id="lista-obras"></div>
+      </div>
     </section>
 
-    <section class="ancho clientes bloque" id="clientes" aria-labelledby="t-clientes" style="padding-top:0">
+    <section class="ancho clientes bloque" id="clientes" aria-labelledby="t-clientes">
       <h2 id="t-clientes">Clientes</h2>
       <ul id="lista-clientes"></ul>
     </section>
@@ -91,7 +103,6 @@
 
   <div id="site-footer"></div>
 
-  
   <script src="js/comun.js"></script>
   <script src="js/animaciones.js" defer></script>
 </body>

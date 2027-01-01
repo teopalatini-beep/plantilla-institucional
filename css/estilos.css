@@ -41,10 +41,6 @@ body {
 
 body.con-banner { --banner-h: 36px; }
 #site-header { min-height: var(--header-h); }
-.portada { min-height: 480px; }
-@media (min-width: 920px) {
-  .portada { min-height: 560px; }
-}
 
 img { max-width: 100%; height: auto; display: block; }
 ul { list-style: none; }
@@ -56,9 +52,9 @@ h1, h2, h3, dt {
   line-height: 1.15;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2rem, 5.5vw, 4rem); min-height: 1.15em; }
-h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); color: var(--azul); }
-h3 { font-size: 1.25rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); min-height: 1.05em; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); color: var(--azul); letter-spacing: -0.015em; }
+h3 { font-size: 1.3rem; }
 
 :focus-visible {
   outline: 3px solid #b56f00;
@@ -108,12 +104,12 @@ h3 { font-size: 1.25rem; }
   touch-action: manipulation;
   transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
 }
-.boton:hover { background: #1a2142; border-color: #1a2142; }
-.boton:active { transform: translateY(1px); }
+.boton:hover { background: #1a2142; border-color: #1a2142; transform: translateY(-2px); }
+.boton:active { transform: translateY(0); }
 .boton.claro { background: #fff; border-color: #fff; color: var(--azul); }
-.boton.claro:hover { background: var(--suave); border-color: var(--suave); }
+.boton.claro:hover { background: var(--suave); border-color: var(--suave); transform: translateY(-2px); }
 .boton.linea { background: transparent; border-color: currentColor; color: inherit; }
-.boton.linea:hover { background: rgba(255, 255, 255, 0.08); }
+.boton.linea:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
 .boton.ghost {
   background: transparent;
   border-color: var(--azul);
@@ -227,36 +223,75 @@ body.con-banner .aviso-muestra {
   .nav-principal a.boton { margin: 0; min-height: 44px; }
 }
 
-/* Hero */
-.portada {
+/* Hero — impacto a pantalla completa (inspirado en Hornos Sur / Montaje Austral) */
+.portada,
+.portada-impacto {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  min-height: min(92svh, 820px);
   background: var(--azul);
   color: #fff;
+  overflow: hidden;
+}
+.portada-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.portada-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #1a2142;
+}
+.portada-velo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(15, 20, 40, 0.92) 0%, rgba(22, 32, 70, 0.72) 48%, rgba(22, 32, 70, 0.35) 100%),
+    linear-gradient(to top, rgba(10, 14, 28, 0.55) 0%, transparent 42%);
+  pointer-events: none;
 }
 .portada-texto {
-  padding: 56px 20px;
-  align-self: center;
-  min-height: 320px;
+  position: relative;
+  z-index: 1;
+  padding: clamp(72px, 12vw, 120px) 20px clamp(56px, 8vw, 88px);
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 280px;
+}
+.portada-texto .kicker.claro {
+  color: #b9c3de;
+  margin-bottom: 18px;
+}
+.portada-texto h1 {
+  max-width: 14ch;
+  line-height: 0.95;
+}
+.portada-texto .linea {
+  display: block;
 }
 .portada-texto .lede {
-  font-size: 1.2rem;
-  max-width: 36ch;
-  margin-top: 20px;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  max-width: 38ch;
+  margin-top: 22px;
   color: #dbe3f3;
 }
 .portada-texto .respaldo {
-  margin-top: 24px;
+  margin-top: 26px;
   padding-top: 16px;
-  border-top: 1px solid #4a547f;
-  font: 500 1.15rem/1.4 var(--titulo);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font: 500 clamp(1.05rem, 2vw, 1.25rem) / 1.4 var(--titulo);
   color: #fff;
-  max-width: 40ch;
+  max-width: 42ch;
 }
 .portada-texto em,
 .portada-texto .acento {
   font-style: italic;
-  color: #9ec5e8; /* acento sobre azul con contraste ≥ 4.5:1 */
+  color: #9ec5e8;
   font-weight: 500;
 }
 .acciones {
@@ -265,19 +300,56 @@ body.con-banner .aviso-muestra {
   gap: 12px;
   margin-top: 32px;
 }
-.portada-foto {
-  width: 100%;
-  height: 320px;
-  aspect-ratio: 960 / 720;
-  object-fit: cover;
-  background: #1a2142;
-}
 @media (min-width: 920px) {
-  .portada { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   .portada-texto {
-    padding: 80px 56px 80px max(20px, calc((100vw - 1180px) / 2 + 20px));
+    padding-left: max(20px, calc((100vw - 1180px) / 2 + 20px));
+    padding-right: max(20px, calc((100vw - 1180px) / 2 + 20px));
   }
-  .portada-foto { height: 100%; min-height: 560px; max-height: 640px; }
+}
+
+/* Cifras — franja tipo Hornos Sur */
+.cifras {
+  position: relative;
+  z-index: 2;
+  margin-top: -48px;
+  padding-bottom: 8px;
+}
+.cifras-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: rgba(26, 33, 66, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radio);
+  color: #fff;
+  overflow: hidden;
+}
+.cifras-lista li {
+  padding: 28px 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cifras-lista li:nth-child(2n) { border-right: 0; }
+.cifras-lista .valor {
+  display: block;
+  font: 600 clamp(2.2rem, 5vw, 3.4rem) / 1 var(--titulo);
+  color: var(--celeste);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.cifras-lista .etiqueta {
+  display: block;
+  margin-top: 8px;
+  color: #b9c3de;
+  font-size: 0.95rem;
+}
+@media (min-width: 760px) {
+  .cifras { margin-top: -64px; }
+  .cifras-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cifras-lista li { border-bottom: 0; padding: 36px 28px; }
+  .cifras-lista li:nth-child(2n) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
+  .cifras-lista li:last-child { border-right: 0; }
 }
 
 /* Sections */
@@ -296,11 +368,13 @@ body.con-banner .aviso-muestra {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 .servicio-item {
-  padding-top: 20px;
+  padding: 0 0 20px;
   border-top: 1px solid var(--linea);
   display: grid;
   gap: 12px;
+  transition: transform 0.4s var(--ease);
 }
+.servicio-item:hover { transform: translateY(-4px); }
 .servicio-item h3 { color: var(--azul); }
 .servicio-item p { color: var(--gris); }
 .servicio-item a {
@@ -314,10 +388,11 @@ body.con-banner .aviso-muestra {
 .servicio-item a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .servicio-item img {
   width: 100%;
-  height: 160px;
+  height: 180px;
   object-fit: cover;
   border-radius: var(--radio);
   background: var(--suave);
+  margin-top: 16px;
 }
 
 .diferenciales {
@@ -366,30 +441,42 @@ body.con-banner .aviso-muestra {
   .proceso-lista p { grid-column: 3; grid-row: 1; }
 }
 
-.obras-lista { display: grid; gap: 0; margin-top: 32px; }
+.obras-bloque { background: var(--suave); }
+.obras-galeria,
+.obras-lista {
+  display: grid;
+  gap: 24px;
+  margin-top: 36px;
+  grid-template-columns: 1fr;
+}
 .obra {
   display: grid;
-  gap: 16px;
-  padding: 28px 0;
-  border-top: 1px solid var(--linea);
+  gap: 0;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
 }
-.obra:last-child { border-bottom: 1px solid var(--linea); }
+.obra:hover {
+  transform: translateY(-4px);
+  border-color: var(--celeste);
+}
 .obra img {
   width: 100%;
-  height: 200px;
+  height: 220px;
   object-fit: cover;
-  border-radius: var(--radio);
-  background: var(--suave);
+  background: var(--azul);
+  transition: transform 0.7s var(--ease);
 }
-.obra h3 { color: var(--azul); font-size: 1.4rem; }
-.obra .lugar { color: var(--gris); font-size: 0.95rem; }
-@media (min-width: 860px) {
-  .obra {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
-    gap: 40px;
-    align-items: center;
-  }
-  .obra img { height: 220px; }
+.obra:hover img { transform: scale(1.03); }
+.obra .obra-copy { padding: 22px 22px 26px; }
+.obra h3 { color: var(--azul); font-size: 1.35rem; }
+.obra .lugar { color: var(--gris); font-size: 0.95rem; margin: 6px 0 10px; }
+.obra p:last-child { color: var(--gris); }
+@media (min-width: 760px) {
+  .obras-galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .obra img { height: 200px; }
 }
 
 .clientes ul {
@@ -686,14 +773,20 @@ form.form-contacto .acciones { margin-top: 0; }
 /* Reveals */
 .rv {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(18px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--d, 0s);
 }
 .rv.visible {
   opacity: 1;
   transform: none;
 }
 .js-off .rv { opacity: 1; transform: none; }
+
+@media (max-width: 759px) {
+  .portada-impacto { min-height: min(86svh, 720px); }
+  .cifras { margin-top: -28px; padding: 0 12px 8px; }
+}
 
 @media (max-width: 429px) {
   .site-header .ancho { padding-left: 12px; padding-right: 12px; }

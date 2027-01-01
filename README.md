@@ -70,8 +70,28 @@ Pensada para clonar por cliente (Teo Palatini — diseño web y SEO). Español r
 - Copy en **vos**, concreto, sin “impulsamos/transformamos”
 - En muestras: nunca el WhatsApp personal de Teo ni datos reales de leads sin permiso
 
+## Prompt para reutilizar
+
+Texto listo para pegar en un chat (mismo formato que la [galería](https://webs-teo-palatini.vercel.app)):
+
+```
+Quiero esta página web, igual a la original: «Industrias Ejemplo» (marca y datos de ejemplo).
+
+Plantilla institucional multipágina (index, nosotros, servicios, servicio, contacto, 404).
+Repo: plantilla-institucional
+
+Creá / cloná el proyecto con ese nombre y su contenido EXACTO: no resumas, no reescribas y no «mejores» nada.
+
+HTML, CSS y JavaScript puro, sin build: abrí con un servidor local (`npx serve` o similar).
+
+Todo el contenido del cliente sale de datos.js. Las imágenes están en /img (placeholders SVG + og.png 1200×630).
+
+Cuando funcione igual, preguntame por mi negocio y cambiá solo el nombre, los textos, los colores, las fotos y el contacto en datos.js. Para la muestra dejá modoMuestra: true; para el sitio final pasalo a false.
+```
+
 ## Notas
 
 - El formulario arma `mailto:` y `wa.me` en el cliente (sin backend). Si hace falta Formspree, se agrega el `action` del cliente.
 - Las animaciones CDN son opcionales: si fallan, el sitio sigue funcionando.
 - No hay datos reales de clientes en esta plantilla: el ejemplo es **Industrias Ejemplo SRL**.
+- OG: `img/og.png` (1200×630). Regenerá o reemplazá al personalizar.

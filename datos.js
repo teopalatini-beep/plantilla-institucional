@@ -7,8 +7,8 @@
 const SITE = {
   modoMuestra: true,
 
-  // Animaciones opcionales (GSAP/ScrollTrigger/Lenis por CDN). false = más liviano.
-  animaciones: false,
+  // Animaciones (GSAP/ScrollTrigger/Lenis por CDN). Con fallback y prefers-reduced-motion.
+  animaciones: true,
 
   empresa: {
     nombre: 'Industrias Ejemplo SRL',
@@ -24,7 +24,7 @@ const SITE = {
     cuit: '30-71234567-8',
     logo: 'img/logo.svg',
     logoAlt: 'Industrias Ejemplo SRL',
-    ogImage: 'img/og.svg',
+    ogImage: 'img/og.png',
     favicon: 'img/favicon.svg',
   },
 
@@ -83,7 +83,10 @@ const SITE = {
 
   home: {
     hero: {
+      kicker: 'Ingeniería y montaje industrial',
       h1: 'Del plano a la planta en marcha',
+      // Líneas del H1 (estilo Montaje Austral). Si está vacío, se usa h1 entero.
+      h1Lineas: ['Del plano', 'a la planta', 'en marcha'],
       h1Acento: 'planta',
       texto:
         'Ingeniería, fabricación y montaje industrial para pymes de Rosario y el Litoral.',
@@ -94,6 +97,12 @@ const SITE = {
       ctaPrimario: { texto: 'Pedir cotización', href: 'contacto.html' },
       ctaSecundario: { texto: 'Ver servicios', href: 'servicios.html' },
     },
+    cifras: [
+      { valor: 12, sufijo: '+', etiqueta: 'Años de oficio' },
+      { valor: 80, sufijo: '+', etiqueta: 'Obras entregadas' },
+      { valor: 4, sufijo: '', etiqueta: 'Provincias' },
+      { valor: 1, sufijo: '', etiqueta: 'Equipo técnico' },
+    ],
     seo: {
       title: 'Ingeniería y montaje industrial en Rosario | Industrias Ejemplo',
       description:

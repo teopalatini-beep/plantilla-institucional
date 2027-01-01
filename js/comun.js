@@ -345,6 +345,8 @@
   }
 
   function renderWhatsApp() {
+    // En modo muestra (u otros casos sin número) no mostramos el flotante.
+    if (!contactoEfectivo.whatsapp) return;
     const a = document.createElement('a');
     a.className = 'wpp-flotante';
     a.href = wppUrl(SITE.whatsappMensajeDefault);
@@ -353,10 +355,12 @@
     a.setAttribute('aria-label', 'Escribir por WhatsApp');
     a.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.7L2 22l4.4-1.1A11 11 0 1 0 20.5 3.5zm-8.6 17a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-2.6.7.7-2.5-.2-.3a9.1 9.1 0 1 1 7 3.6zm5-6.8c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.3 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.2.8 3 .7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3 0-.1-.2-.2-.5-.3z"/></svg>';
-    if (esMuestra && !contactoEfectivo.whatsapp) {
-      // Sigue disponible: abre WhatsApp con mensaje sin número fijo
-    }
     document.body.appendChild(a);
+  }
+
+  function accentuate(text, acento) {
+    if (!acento || !text.includes(acento)) return text;
+    return text.replace(acento, `<em class="acento">${acento}</em>`);
   }
 
   function fillHome() {
@@ -367,15 +371,17 @@
       if (el) el.innerHTML = html;
     };
 
+    const kicker = document.getElementById('hero-kicker');
+    if (kicker) kicker.textContent = h.kicker || SITE.empresa.rubro || '';
+
     const h1 = document.getElementById('hero-h1');
     if (h1) {
-      if (h.h1Acento && h.h1.includes(h.h1Acento)) {
-        h1.innerHTML = h.h1.replace(
-          h.h1Acento,
-          `<em class="acento">${h.h1Acento}</em>`
-        );
+      if (Array.isArray(h.h1Lineas) && h.h1Lineas.length) {
+        h1.innerHTML = h.h1Lineas
+          .map((linea) => `<span class="linea">${accentuate(linea, h.h1Acento)}</span>`)
+          .join('');
       } else {
-        h1.textContent = h.h1;
+        h1.innerHTML = accentuate(h.h1, h.h1Acento);
       }
     }
     set('hero-texto', h.texto);
@@ -385,8 +391,8 @@
     if (img) {
       img.src = h.imagen;
       img.alt = h.imagenAlt;
-      img.width = 960;
-      img.height = 720;
+      img.width = 1600;
+      img.height = 900;
       img.fetchPriority = 'high';
     }
 
@@ -397,12 +403,26 @@
         <a class="boton linea" href="${h.ctaSecundario.href}">${h.ctaSecundario.texto}</a>`;
     }
 
+    const cifras = document.getElementById('lista-cifras');
+    if (cifras && SITE.home.cifras?.length) {
+      cifras.innerHTML = SITE.home.cifras
+        .map(
+          (c) => `
+        <li class="rv">
+          <span class="valor" data-count="${c.valor}" data-sufijo="${c.sufijo || ''}">0${c.sufijo || ''}</span>
+          <span class="etiqueta">${c.etiqueta}</span>
+        </li>`
+        )
+        .join('');
+      initCounters(cifras);
+    }
+
     const serv = document.getElementById('lista-servicios');
     if (serv) {
       serv.innerHTML = SITE.servicios
         .map(
-          (s) => `
-        <article class="servicio-item rv">
+          (s, i) => `
+        <article class="servicio-item rv" style="--d:${i * 0.06}s">
           <img src="${s.imagen}" width="480" height="320" alt="${s.imagenAlt}" loading="lazy">
           <h3>${s.nombre}</h3>
           <p>${s.resumen}</p>
@@ -443,7 +463,7 @@
           (o) => `
         <article class="obra rv">
           <img src="${o.imagen}" width="640" height="400" alt="${o.imagenAlt}" loading="lazy">
-          <div>
+          <div class="obra-copy">
             <h3>${o.titulo}</h3>
             <p class="lugar">${o.lugar}</p>
             <p>${o.texto}</p>
@@ -480,6 +500,46 @@
           <a class="boton claro" href="${SITE.ctaFinal.href}">${SITE.ctaFinal.boton}</a>
         </div>`;
     }
+  }
+
+  function initCounters(root) {
+    const nodes = root.querySelectorAll('[data-count]');
+    if (!nodes.length) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const run = (el) => {
+      const fin = Number(el.dataset.count || 0);
+      const suf = el.dataset.sufijo || '';
+      if (reduce || !('IntersectionObserver' in window)) {
+        el.textContent = fin + suf;
+        return;
+      }
+      const dur = 1100;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(fin * eased) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if (!('IntersectionObserver' in window) || reduce) {
+      nodes.forEach(run);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          run(entry.target);
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+    );
+    nodes.forEach((n) => io.observe(n));
   }
 
   function fillNosotros() {
