@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-AR" class="js-off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada | Industrias Ejemplo</title>
+  <meta name="description" content="La página que buscás no existe o se movió.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="fonts/jost-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script src="datos.js"></script>
+  <script>
+    (function () {
+      if (typeof SITE !== 'undefined' && SITE.modoMuestra) {
+        document.documentElement.classList.add('modo-muestra');
+        document.documentElement.style.setProperty('--banner-h', '36px');
+        document.addEventListener('DOMContentLoaded', function () {
+          document.body.classList.add('con-banner');
+        });
+      } else {
+        document.documentElement.style.setProperty('--banner-h', '0px');
+      }
+    })();
+  </script>
+</head>
+<body data-page="404">
+  <p class="aviso-muestra" id="aviso-muestra">Muestra de diseño. No es el sitio oficial y las consultas no le llegan a la empresa.</p>
+  <div id="site-header">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" aria-hidden="true">
+      <div class="ancho">
+        <span class="marca"><img src="img/logo.svg" width="140" height="40" alt=""></span>
+      </div>
+    </header>
+  </div>
+
+  <main id="contenido" class="pagina-404">
+    <div>
+      <p class="kicker">Error 404</p>
+      <h1 id="page-h1">Página no encontrada</h1>
+      <p id="page-intro"></p>
+      <div class="acciones">
+        <a class="boton" href="index.html">Volver al inicio</a>
+        <a class="boton ghost" href="contacto.html">Contacto</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  
+  <script src="js/comun.js"></script>
+</body>
+</html>

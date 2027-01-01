@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15203c"/>
+      <stop offset="1" stop-color="#2d4578"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#fff" fill-opacity=".1"/>
+    </pattern>
+    <radialGradient id="spot" cx="75%" cy="25%" r="50%">
+      <stop offset="0" stop-color="#5b9bd5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#5b9bd5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <rect width="640" height="400" fill="url(#dots)"/>
+  <rect width="640" height="400" fill="url(#spot)"/>
+  
+    <g fill="none" stroke="#9ec5e8" stroke-width="5" opacity=".9">
+      <circle cx="420" cy="170" r="46"/>
+      <circle cx="420" cy="170" r="18"/>
+      <path d="M420 110 V90 M420 250 V230 M360 170 H340 M500 170 H480 M378 128 L364 114 M476 226 L462 212 M378 212 L364 226 M476 114 L462 128"/>
+      <path d="M120 280 H300 V120 H180 V280"/>
+      <path d="M180 200 H300"/>
+    </g>
+  <text x="48" y="360" fill="#e8eef8" font-family="system-ui,sans-serif" font-size="24" font-weight="600">Ingeniería</text>
+</svg>
